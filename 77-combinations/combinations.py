@@ -8,14 +8,10 @@ class Solution:
                 res.append(curr[:])
                 return
 
-            if index > n:
-                return
-
-            curr.append(index)
-            helper(index+1)
-            curr.pop()
-            helper(index+1)
+            for i in range(index, n+1):
+                curr.append(i)
+                helper(i+1)
+                curr.pop()
 
         helper(1)
-
         return res
