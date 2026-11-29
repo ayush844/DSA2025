@@ -1,5 +1,5 @@
 class Solution:
-    def permute(self, nums: List[int]) -> List[List[int]]:
+    def permute(self, nums: list[int]) -> list[list[int]]:
         n = len(nums)
         res = []
 
@@ -7,12 +7,11 @@ class Solution:
             if index == n-1:
                 res.append(nums[:])
                 return
-            
-            for j in range(index, n):
-                nums[index], nums[j] = nums[j], nums[index]
-                helper(index+1)
-                nums[index], nums[j] = nums[j], nums[index]
-        
-        helper(0)
 
+            for i in range(index, n):
+                nums[i], nums[index] = nums[index], nums[i]
+                helper(index+1)
+                nums[i], nums[index] = nums[index], nums[i]
+
+        helper(0)
         return res
