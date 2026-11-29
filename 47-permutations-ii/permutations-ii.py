@@ -1,6 +1,5 @@
 class Solution:
     def permuteUnique(self, nums: List[int]) -> List[List[int]]:
-
         n = len(nums)
         res = []
 
@@ -13,11 +12,8 @@ class Solution:
                 if nums[j] not in hash:
                     hash[nums[j]] = True
                     nums[index], nums[j] = nums[j], nums[index]
-                    helper(index + 1)
+                    helper(index+1)
                     nums[index], nums[j] = nums[j], nums[index]
 
         helper(0)
-
         return res
-        
-        
