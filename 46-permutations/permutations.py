@@ -4,7 +4,7 @@ class Solution:
         res = []
 
         def helper(index):
-            if index == n-1:
+            if index == n:
                 res.append(nums[:])
                 return
 
