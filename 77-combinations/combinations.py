@@ -1,5 +1,5 @@
 class Solution:
-    def combine(self, n: int, k: int) -> List[List[int]]:
+    def combine(self, n: int, k: int) -> list[list[int]]:
         res = []
         curr = []
 
@@ -7,11 +7,15 @@ class Solution:
             if len(curr) == k:
                 res.append(curr[:])
                 return
-            
-            for i in range(index, n+1):
-                curr.append(i)
-                helper(i+1)
-                curr.pop()
+
+            if index > n:
+                return
+
+            curr.append(index)
+            helper(index+1)
+            curr.pop()
+            helper(index+1)
 
         helper(1)
+
         return res
