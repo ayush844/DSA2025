@@ -1,29 +1,31 @@
 class Solution:
     def countCompleteComponents(self, n: int, edges: List[List[int]]) -> int:
-        adj_lst = [[] for _ in range(n)]
-        visited = set()
+        graph = [[] for _ in range(n)]
 
         for u, v in edges:
-            adj_lst[u].append(v)
-            adj_lst[v].append(u)
+            graph[u].append(v)
+            graph[v].append(u)
+
+        visited = set([])
 
         def dfs(node):
             visited.add(node)
             component.append(node)
-            for neighour in adj_lst[node]:
+
+            for neighour in graph[node]:
                 if neighour not in visited:
                     dfs(neighour)
 
         count = 0
-        for i in range(n):
-            if i not in visited:
+
+        for node in range(n):
+            if node not in visited:
                 component = []
-                dfs(i)
+                dfs(node)
 
                 k = len(component)
 
-                if all(len(adj_lst[node]) == k-1 for node in component):
+                if all(len(graph[node]) == k-1 for node in component):
                     count+=1
-
 
         return count
