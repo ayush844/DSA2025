@@ -1,24 +1,29 @@
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
-        adj_list = [[] for _ in range(numCourses)]
-        inDegree = [0 for _ in range(numCourses)]
+        n = numCourses
+        graph = [[]*n for _ in range(n)]
+        for toTake, firstTake in prerequisites:
+            graph[firstTake].append(toTake)
 
-        for to_take, pre_take in prerequisites:
-            adj_list[pre_take].append(to_take)
-            inDegree[to_take] += 1
+        def checkCycle(vertex):
+            queue = deque([vertex])
+            visited = set([vertex])
 
-        stack = []
+            while queue:
+                curr = queue.popleft()
 
-        for i in range(numCourses):
-            if inDegree[i] == 0:
-                stack.append(i)
-        count = 0
-        while stack:
-            node = stack.pop()
-            count+=1
-            for neighour in adj_list[node]:
-                inDegree[neighour] -= 1
-                if inDegree[neighour] == 0:
-                    stack.append(neighour)
+                for neighour in graph[curr]:
+                    if neighour == vertex:
+                        return True
 
-        return count == numCourses
+                    if neighour not in visited:
+                        queue.append(neighour)
+                        visited.add(neighour)
+
+            return False
+
+        for i in range(n):
+            if checkCycle(i):
+                return False
+
+        return True
