@@ -1,23 +1,29 @@
 class Solution:
     def validPath(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool:
-        graph = [[]*n for _ in range(n)]
+        parent = [i for i in range(n)]
+        rank = [1]*n
 
-        for u,v in edges:
-            graph[u].append(v)
-            graph[v].append(u)
+        def find(x):
+            if parent[x] != x:
+                parent[x] = find(parent[x])
+            
+            return parent[x]
 
-        q = deque([source])
-        visited = set([source])
+        def union(x, y):
+            p1, p2 = find(x), find(y)
 
-        while q:
-            node = q.popleft()
+            if p1 == p2:
+                return
 
-            if node == destination:
-                return True
+            if rank[p1] > rank[p2]:
+                parent[p2] = p1
+                rank[p1] += rank[p2]
+            else:
+                parent[p1] = p2
+                rank[p2] += rank[p1]
 
-            for neighour in graph[node]:
-                if neighour not in visited:
-                    q.append(neighour)
-                    visited.add(neighour)
+        
+        for u, v in edges:
+            union(u, v)
 
-        return False
+        return find(source) == find(destination)
